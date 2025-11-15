@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skin Place - P-Eryx Cosmetics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+       <style>
+        /* --- VARIABLES CSS --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gold-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f5576c;
+            --gold-color: #fcb69f;
+            --dark-color: #2c3e50;
+            --light-color: #ffffff;
+            --text-light: #8892b0;
+            --bg-dark: #0a0e27;
+            --bg-light: #f8fafc;
+            
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.2);
+            --shadow-glow: 0 0 30px rgba(102, 126, 234, 0.3);
+            
+            --border-radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.2s ease;
+        }
+        
+        /* --- RESET ET BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--dark-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* --- TYPOGRAPHIE --- */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+        
+        /* --- ANIMATIONS GLOBALES --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* --- HEADER MODERNE --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transform: translateX(-50%);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::before {
+            width: 80%;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        /* --- HERO SECTION RÉVOLUTIONNAIRE --- */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff10" points="0,0 1000,300 1000,1000 0,700"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .particle:nth-child(1) { width: 4px; height: 4px; top: 20%; left: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; top: 60%; left: 80%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 8px; height: 8px; top: 80%; left: 40%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; top: 40%; left: 70%; animation-delay: 1s; }
+        .particle:nth-child(5) { width: 7px; height: 7px; top: 10%; left: 60%; animation-delay: 3s; }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            background: linear-gradient(45deg, #ffffff, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: var(--dark-color);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: var(--transition);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-strong);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* --- SECTION MODERNE --- */
+        section {
+            padding: 8rem 0;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* --- À PROPOS ÉLÉGANT --- */
+        .about {
+            background: var(--bg-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 40%;
+            height: 200%;
+            background: var(--primary-gradient);
+            opacity: 0.03;
+            transform: rotate(15deg);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            animation: slideInLeft 1s ease;
+        }
+        
+        .about-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .about-text p:first-child {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+        }
+        
+        .about-image {
+            position: relative;
+            animation: slideInRight 1s ease;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            background: var(--accent-gradient);
+            border-radius: var(--border-radius);
+            z-index: -1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-strong);
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.02) rotate(1deg);
+        }
+        
+        /* --- PRODUITS SPECTACULAIRES --- */
+        .products {
+            background: linear-gradient(135deg, var(--bg-light) 0%, rgba(102, 126, 234, 0.05) 100%);
+            position: relative;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            position: relative;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+        
+        .product-card:hover::before {
+            opacity: 0.1;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .product-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        
+        .product-info {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .product-description {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .product-card .btn {
+            width: 100%;
+            justify-content: center;
+            background: var(--primary-gradient);
+            color: white;
+        }
+        
+        /* --- CONTACT LUXUEUX --- */
+        .contact {
+            background: var(--dark-gradient);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23ffffff10"/><circle cx="80" cy="80" r="3" fill="%23ffffff08"/><circle cx="40" cy="70" r="1" fill="%23ffffff12"/></svg>');
+        }
+        
+        .contact h2 {
+            color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+        
+        .contact-info {
+            animation: slideInLeft 1s ease;
+        }
+        
+        .contact-info p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .contact-method:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .contact-form {
+            animation: slideInRight 1s ease;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* --- FOOTER ÉLÉGANT --- */
+        footer {
+            background: var(--bg-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+        
+        .footer-col p,
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .footer-col a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* --- BOUTON ADMIN FLOTTANT --- */
+        .admin-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: var(--shadow-strong);
+            z-index: 999;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        
+        .admin-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            animation: none;
+        }
+        
+        /* --- MODAL D'AUTHENTIFICATION --- */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .auth-content {
+            background: rgb(230, 187, 222);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-strong);
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .close-auth {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+        
+        .close-auth:hover {
+            color: var(--dark-color);
+            transform: scale(1.1);
+        }
+        
+        /* --- PANNEAU D'ADMINISTRATION --- */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-light);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .admin-title {
+            font-size: 2rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .admin-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .panel h2 {
+            text-align: left;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+        }
+        
+        .file-upload {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .file-upload-btn {
+            display: block;
+            padding: 1rem 2rem;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .file-upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .products-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        
+        .product-item:hover {
+            box-shadow: var(--shadow-soft);
+            transform: translateY(-2px);
+        }
+        
+        .delete-btn {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .delete-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        /* --- FORMULAIRES ADMIN --- */
+        .admin-panel .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .admin-panel .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .admin-panel .form-group input,
+        .admin-panel .form-group textarea,
+        .admin-panel .form-group select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            background: white;
+            color: var(--dark-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .admin-panel .form-group input:focus,
+        .admin-panel .form-group textarea:focus,
+        .admin-panel .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        
+        .admin-panel .form-group input::placeholder,
+        .admin-panel .form-group textarea::placeholder {
+            color: var(--text-light);
+        }
+        
+        .admin-panel select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23667eea' viewBox='0 0 16 16'%3E%3Cpath d='M8 12L2 6h12L8 12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+            padding-right: 3rem;
+        }
+        
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1024px) {
+            .about-content,
+            .contact-container,
+            .admin-panels {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow-soft);
+                gap: 1rem;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: var(--dark-color);
+            }
+            
+            .hero {
+                padding: 8rem 1rem 4rem;
+                min-height: 90vh;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content {
+                padding: 0 1rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .admin-btn {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+            }
+        }
+        
+        /* --- EFFETS DE SCROLL --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: var(--transition);
+        }
+        
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: var(--transition);
+        }
+        
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* --- LOADING SPINNER --- */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* --- ÉTATS DE HOVER AVANCÉS --- */
+        .btn-hover-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-hover-effect::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-hover-effect:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="header-container">
+            <a href="#" class="logo">My <span>Skin</span> Place</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="menu">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À Propos</a></li>
+                    <li><a href="#products">Produits</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Révélez Votre Beauté Naturelle</h1>
+            <p class="hero-subtitle">Découvrez P-Eryx Cosmetics, la révolution des soins de beauté. Des formulations luxueuses et naturelles pour une peau éclatante et radieuse.</p>
+            <div class="hero-cta">
+                <a href="#products" class="btn btn-primary btn-hover-effect">
+                    <i class="fas fa-sparkles"></i>
+                    Découvrir nos produits
+                </a>
+                <a href="#about" class="btn btn-secondary btn-hover-effect">
+                    <i class="fas fa-leaf"></i>
+                    Notre histoire
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about fade-in">
+        <div class="container">
+            <h2>L'Excellence au Service de Votre Beauté</h2>
+            <div class="about-content">
+                <div class="about-text slide-left">
+                    <p>P-Eryx Cosmetics incarne l'alliance parfaite entre tradition et innovation. Notre passion pour les soins naturels nous guide dans la création de produits d'exception.</p>
+                    <p>Chaque formulation est le résultat d'une recherche minutieuse, combinant les bienfaits de la nature avec les dernières avancées scientifiques. Nous sélectionnons rigoureusement nos ingrédients pour leur pureté et leur efficacité.</p>
+                    <p>Notre équipe d'experts dédiés travaille sans relâche pour vous offrir des produits qui transcendent les standards de l'industrie cosmétique, respectant votre peau et l'environnement.</p>
+                    <p>Rejoignez notre communauté de femmes qui ont choisi l'excellence pour révéler leur beauté naturelle.</p>
+                </div>
+                <div class="about-image slide-right">
+                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laboratoire P-Eryx Cosmetics">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products fade-in">
+        <div class="container">
+            <h2>Notre Collection Exclusive</h2>
+            <div class="products-grid" id="products-container">
+                <!-- Les produits seront chargés dynamiquement ici -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact fade-in">
+        <div class="container">
+            <h2>Connectons-Nous</h2>
+            <div class="contact-container">
+                <div class="contact-info slide-left">
+                    <p>Votre satisfaction est notre priorité. Notre équipe dédiée est là pour vous accompagner dans votre quête de beauté et répondre à toutes vos questions.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Appelez-nous</h4>
+                                <p id="phone-number">+237 6 57 15 32 06</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p id="whatsapp-number">+237 6 57 15 32 06</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>charlaineolinga2@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Localisation</h4>
+                                <p>Yaoundé II, SOA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form slide-right">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" placeholder="Votre nom complet" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Adresse email</label>
+                            <input type="email" id="email" placeholder="votre@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Sujet</label>
+                            <input type="text" id="subject" placeholder="Sujet de votre message">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Votre message</label>
+                            <textarea id="message" placeholder="Partagez-nous vos pensées..." required rows="5"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-hover-effect">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Envoyer le message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>My Skin Place</h3>
+                    <p>L'excellence cosmétique au service de votre beauté naturelle. Des produits premium conçus avec passion et expertise.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Navigation</h3>
+                    <a href="#home">Accueil</a>
+                    <a href="#about">À Propos</a>
+                    <a href="#products">Nos Produits</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#" onclick="openAuth()">Administration</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <a href="#">Consultation beauté</a>
+                    <a href="#">Routine personnalisée</a>
+                    <a href="#">Livraison rapide</a>
+                    <a href="#">Service client 24/7</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact & Localisation</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Yaoundé II, SOA, Cameroun</p>
+                    <p><i class="fas fa-phone"></i> +237 6 57 15 32 06</p>
+                    <p><i class="fas fa-envelope"></i> charlaineolinga2@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Lun-Ven: 8h-18h, Sam: 9h-16h</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 P-Eryx Cosmetics - My Skin Place. Tous droits réservés. Developpé par SAMBO BEKONDE HERMAN.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Button -->
+    <a href="#" class="admin-btn" id="adminBtn" title="Administration">
+        <i class="fas fa-cog"></i>
+    </a>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <span class="close-auth" id="closeAuth">&times;</span>
+            <h2><i class="fas fa-lock"></i> Accès Administrateur</h2>
+            <p>Veuillez saisir le mot de passe pour accéder au panneau d'administration.</p>
+            <form class="auth-form" id="authForm">
+                <div class="form-group">
+                    <input type="password" id="adminPassword" placeholder="Mot de passe administrateur" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-hover-effect">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="admin-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Panneau d'Administration
+                </h1>
+                <button class="btn btn-secondary" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    Retour au site
+                </button>
+            </div>
+            
+            <div class="admin-panels">
+                <div class="panel">
+                    <h2><i class="fas fa-plus-circle"></i> Ajouter un Produit</h2>
+                    <form id="addProductForm">
+                        <div class="form-group">
+                            <label for="productName">Nom du produit</label>
+                            <input type="text" id="productName" placeholder="Ex: Crème hydratante luxury" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productPrice">Prix (FCFA)</label>
+                            <input type="text" id="productPrice" placeholder="Ex: 29,90 FCFA" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productDescription">Description</label>
+                            <textarea id="productDescription" placeholder="Décrivez les bienfaits et caractéristiques du produit..." required rows="4"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productCategory">Catégorie</label>
+                            <select id="productCategory" required>
+                                <option value="">Sélectionner une catégorie</option>
+                                <option value="soin-visage">Soin du visage</option>
+                                <option value="soin-corps">Soin du corps</option>
+                                <option value="maquillage">Maquillage</option>
+                                <option value="parfum">Parfums</option>
+                            </select>
+                        </div>
+                        
+                        <div class="file-upload">
+                            <div class="file-upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Choisir une image
+                            </div>
+                            <input type="file" id="productImage" class="file-upload-input" accept="image/*" required>
+                            <span id="fileName">Aucun fichier sélectionné</span>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-hover-effect">
+                            <i class="fas fa-plus"></i>
+                            Ajouter le produit
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="panel">
+                    <h2><i class="fas fa-list"></i> Gestion des Produits</h2>
+                    <div class="products-list" id="adminProductsList">
+                        <!-- Les produits seront chargés ici -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            ADMIN_PASSWORD: "amournanou",
+            WHATSAPP_NUMBER: "237657153206",
+            DEFAULT_PRODUCTS: [
+                {
+                    id: 1,
+                    name: "Sérum Éclat Vitamin C",
+                    price: "45,90 FCFA",
+                    description: "Un sérum concentré en vitamine C pour illuminer et unifier le teint. Formule anti-âge révolutionnaire pour une peau éclatante de jeunesse.",
+                    image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                    category: "soin-visage",
+                    badge: "Bestseller"
+                },
+                {
+                    id: 2,
+                    name: "Crème Hydratante Luxury",
+                    price: "38,90 FCFA",
+                    description: "Une crème hydratante premium aux extraits naturels précieux. Texture soyeuse pour une hydratation intense 24h.",
+                    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                    category: "soin-visage",
+                    badge: "Nouveau"
+                },
+                {
+                    id: 3,
+                    name: "Masque Purifiant Charbon",
+                    price: "29,90 FCFA",
+                    description: "Masque détoxifiant au charbon actif pour purifier les pores en profondeur. Résultats visibles dès la première utilisation.",
+                    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                    category: "soin-visage",
+                    badge: "Bio"
+                },
+                {
+                    id: 4,
+                    name: "Huile Précieuse Anti-Âge",
+                    price: "52,90 FCFA",
+                    description: "Élixir de jeunesse aux huiles précieuses pour nourrir et régénérer la peau. Concentré anti-âge d'exception.",
+                    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                    category: "soin-visage",
+                    badge: "Premium"
+                }
+            ]
+        };
+
+        // État de l'application
+        const App = {
+            products: [],
+            isScrolled: false,
+            isMenuOpen: false,
+            
+            init() {
+                this.loadProducts();
+                this.bindEvents();
+                this.displayProducts();
+                this.initScrollAnimations();
+            },
+            
+            loadProducts() {
+                const saved = localStorage.getItem('skinPlaceProducts');
+                this.products = saved ? JSON.parse(saved) : CONFIG.DEFAULT_PRODUCTS;
+            },
+            
+            saveProducts() {
+                localStorage.setItem('skinPlaceProducts', JSON.stringify(this.products));
+            },
+            
+            bindEvents() {
+                // Navigation
+                document.getElementById('mobileMenuBtn').addEventListener('click', this.toggleMenu.bind(this));
+                
+                // Scroll
+                window.addEventListener('scroll', this.handleScroll.bind(this));
+                
+                // Forms
+                document.getElementById('contactForm').addEventListener('submit', this.handleContactForm.bind(this));
+                document.getElementById('authForm').addEventListener('submit', this.handleAuth.bind(this));
+                document.getElementById('addProductForm').addEventListener('submit', this.handleAddProduct.bind(this));
+                
+                // Modals
+                document.getElementById('adminBtn').addEventListener('click', this.openAuth.bind(this));
+                document.getElementById('closeAuth').addEventListener('click', this.closeAuth.bind(this));
+                document.getElementById('backBtn').addEventListener('click', this.closeAdmin.bind(this));
+                
+                // File upload
+                document.getElementById('productImage').addEventListener('change', this.handleFileSelect.bind(this));
+                
+                // Click outside modal
+                window.addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('authModal')) {
+                        this.closeAuth();
+                    }
+                });
+                
+                // Menu links
+                document.querySelectorAll('nav a, .footer-col a').forEach(link => {
+                    link.addEventListener('click', this.closeMenu.bind(this));
+                });
+            },
+            
+            toggleMenu() {
+                this.isMenuOpen = !this.isMenuOpen;
+                document.getElementById('menu').classList.toggle('show', this.isMenuOpen);
+                const btn = document.getElementById('mobileMenuBtn');
+                btn.innerHTML = this.isMenuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            },
+            
+            closeMenu() {
+                this.isMenuOpen = false;
+                document.getElementById('menu').classList.remove('show');
+                document.getElementById('mobileMenuBtn').innerHTML = '<i class="fas fa-bars"></i>';
+            },
+            
+            handleScroll() {
+                const scrolled = window.scrollY > 50;
+                if (scrolled !== this.isScrolled) {
+                    this.isScrolled = scrolled;
+                    document.getElementById('header').classList.toggle('scrolled', scrolled);
+                }
+                
+                // Animate elements on scroll
+                this.animateOnScroll();
+            },
+            
+            animateOnScroll() {
+                const elements = document.querySelectorAll('.fade-in, .slide-left, .slide-right');
+                elements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    if (isVisible) {
+                        el.classList.add('visible');
+                    }
+                });
+            },
+            
+            initScrollAnimations() {
+                // Trigger initial animation check
+                setTimeout(() => this.animateOnScroll(), 100);
+            },
+            
+            displayProducts() {
+                const container = document.getElementById('products-container');
+                container.innerHTML = '';
+                
+                this.products.forEach((product, index) => {
+                    const card = this.createProductCard(product, index);
+                    container.appendChild(card);
+                });
+                
+                this.displayAdminProducts();
+            },
+            
+            createProductCard(product, index) {
+                const card = document.createElement('div');
+                card.className = 'product-card fade-in';
+                card.style.animationDelay = `${index * 0.2}s`;
+                
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-price">${product.price}</p>
+                        <p class="product-description">${product.description}</p>
+                        <a href="https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Bonjour! Je suis intéressé(e) par le produit: ${product.name} - ${product.price}`)}" 
+                           class="btn btn-primary btn-hover-effect" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i>
+                            Commander maintenant
+                        </a>
+                    </div>
+                `;
+                
+                return card;
+            },
+            
+            displayAdminProducts() {
+                const container = document.getElementById('adminProductsList');
+                
+                if (this.products.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #8892b0;">Aucun produit disponible.</p>';
+                    return;
+                }
+                
+                container.innerHTML = this.products.map(product => `
+                    <div class="product-item">
+                        <div class="product-info">
+                            <h4>${product.name}</h4>
+                            <p style="color: #8892b0; margin: 0;">${product.price}</p>
+                        </div>
+                        <div class="product-actions">
+                            <button class="delete-btn" onclick="App.deleteProduct(${product.id})" title="Supprimer">
+                                <i class="fas fa-trash"></i>
+                                Supprimer
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            },
+            
+            handleContactForm(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData);
+                
+                // Show loading
+                const btn = e.target.querySelector('button[type="submit"]');
+                const originalContent = btn.innerHTML;
+                btn.innerHTML = '<div class="loading"></div> Envoi...';
+                btn.disabled = true;
+                
+                // Simulate sending (replace with actual implementation)
+                setTimeout(() => {
+                    const message = `Nouveau message de ${data.name}\n\nEmail: ${data.email}\nSujet: ${data.subject || 'Contact général'}\n\nMessage:\n${data.message}`;
+                    const whatsappUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+                    
+                    window.open(whatsappUrl, '_blank');
+                    
+                    // Reset form
+                    e.target.reset();
+                    
+                    // Show success message
+                    this.showNotification('Message envoyé! Redirection vers WhatsApp...', 'success');
+                    
+                    // Reset button
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                }, 1500);
+            },
+            
+            openAuth(e) {
+                e?.preventDefault();
+                document.getElementById('authModal').style.display = 'flex';
+            },
+            
+            closeAuth() {
+                document.getElementById('authModal').style.display = 'none';
+                document.getElementById('authForm').reset();
+            },
+            
+            handleAuth(e) {
+                e.preventDefault();
+                
+                const password = document.getElementById('adminPassword').value;
+                
+                if (password === CONFIG.ADMIN_PASSWORD) {
+                    this.closeAuth();
+                    document.getElementById('adminPanel').style.display = 'block';
+                    this.displayAdminProducts();
+                } else {
+                    this.showNotification('Mot de passe incorrect!', 'error');
+                }
+            },
+            
+            closeAdmin() {
+                document.getElementById('adminPanel').style.display = 'none';
+            },
+            
+            handleFileSelect(e) {
+                const fileName = e.target.files[0]?.name || 'Aucun fichier sélectionné';
+                document.getElementById('fileName').textContent = fileName;
+            },
+            
+            handleAddProduct(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const imageFile = formData.get('productImage');
+                
+                if (!imageFile) {
+                    this.showNotification('Veuillez sélectionner une image!', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const newProduct = {
+                        id: Math.max(...this.products.map(p => p.id), 0) + 1,
+                        name: formData.get('productName'),
+                        price: formData.get('productPrice'),
+                        description: formData.get('productDescription'),
+                        category: formData.get('productCategory'),
+                        image: event.target.result,
+                        badge: 'Nouveau'
+                    };
+                    
+                    this.products.push(newProduct);
+                    this.saveProducts();
+                    this.displayProducts();
+                    
+                    // Reset form
+                    e.target.reset();
+                    document.getElementById('fileName').textContent = 'Aucun fichier sélectionné';
+                    
+                    this.showNotification('Produit ajouté avec succès!', 'success');
+                };
+                
+                reader.readAsDataURL(imageFile);
+            },
+            
+            deleteProduct(id) {
+                if (confirm('Êtes-vous sûr de vouloir supprimer ce produit?')) {
+                    this.products = this.products.filter(p => p.id !== id);
+                    this.saveProducts();
+                    this.displayProducts();
+                    this.showNotification('Produit supprimé!', 'success');
+                }
+            },
+            
+            showNotification(message, type = 'info') {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 15px 25px;
+                    background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                    color: white;
+                    border-radius: 10px;
+                    z-index: 3000;
+                    font-weight: 500;
+                    transform: translateX(400px);
+                    transition: transform 0.3s ease;
+                    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+                `;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+                
+                // Remove after delay
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(400px)';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+        };
+        
+        // Global functions for inline event handlers
+        window.openAuth = () => App.openAuth();
+        
+        // Smooth scroll for anchor links
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[href^="#"]');
+            if (link) {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    App.closeMenu();
+                }
+            }
+        });
+        
+        // Enhanced loading animation
+        const createLoadingAnimation = () => {
+            const style = document.createElement('style');
+            style.textContent = `
+                .page-loader {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                    transition: opacity 0.5s ease, visibility 0.5s ease;
+                }
+                
+                .loader-content {
+                    text-align: center;
+                    color: white;
+                }
+                
+                .loader-logo {
+                    font-size: 2.5rem;
+                    font-family: 'Playfair Display', serif;
+                    font-weight: 700;
+                    margin-bottom: 2rem;
+                    opacity: 0;
+                    animation: fadeInScale 1.5s ease forwards;
+                }
+                
+                .loader-spinner {
+                    width: 60px;
+                    height: 60px;
+                    border: 3px solid rgba(255,255,255,0.2);
+                    border-top: 3px solid white;
+                    border-radius: 50%;
+                    animation: spin 1s linear infinite;
+                    margin: 0 auto;
+                }
+                
+                @keyframes fadeInScale {
+                    0% {
+                        opacity: 0;
+                        transform: scale(0.8);
+                    }
+                    100% {
+                        opacity: 1;
+                        transform: scale(1);
+                    }
+                }
+                
+                .page-loader.hidden {
+                    opacity: 0;
+                    visibility: hidden;
+                }
+            `;
+            document.head.appendChild(style);
+        };
+        
+        // Intersection Observer for animations
+        const initIntersectionObserver = () => {
+            const options = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, options);
+            
+            document.querySelectorAll('.fade-in, .slide-left, .slide-right').forEach(el => {
+                observer.observe(el);
+            });
+        };
+        
+        // Enhanced form validation
+        const validateForm = (form) => {
+            const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                const value = input.value.trim();
+                const isInputValid = value !== '';
+                
+                // Email validation
+                if (input.type === 'email' && isInputValid) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    const isEmailValid = emailRegex.test(value);
+                    input.classList.toggle('error', !isEmailValid);
+                    if (!isEmailValid) isValid = false;
+                } else {
+                    input.classList.toggle('error', !isInputValid);
+                    if (!isInputValid) isValid = false;
+                }
+            });
+            
+            return isValid;
+        };
+        
+        // Add error styles for form validation
+        const addFormStyles = () => {
+            const style = document.createElement('style');
+            style.textContent = `
+                .form-group input.error,
+                .form-group textarea.error,
+                .form-group select.error {
+                    border-color: #ef4444 !important;
+                    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+                }
+                
+                .form-group input.error::placeholder,
+                .form-group textarea.error::placeholder {
+                    color: rgba(239, 68, 68, 0.7);
+                }
+                
+                /* Success animation for form submission */
+                @keyframes successPulse {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.05); }
+                    100% { transform: scale(1); }
+                }
+                
+                .btn.success {
+                    animation: successPulse 0.6s ease;
+                }
+                
+                /* Enhanced button states */
+                .btn:disabled {
+                    opacity: 0.7;
+                    cursor: not-allowed;
+                    transform: none !important;
+                }
+                
+                .btn:disabled:hover {
+                    transform: none !important;
+                }
+                
+                /* Custom scrollbar */
+                ::-webkit-scrollbar {
+                    width: 8px;
+                }
+                
+                ::-webkit-scrollbar-track {
+                    background: #f1f5f9;
+                }
+                
+                ::-webkit-scrollbar-thumb {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    border-radius: 10px;
+                }
+                
+                ::-webkit-scrollbar-thumb:hover {
+                    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+                }
+                
+                /* Selection color */
+                ::selection {
+                    background: rgba(102, 126, 234, 0.2);
+                }
+                
+                /* Focus styles */
+                input:focus,
+                textarea:focus,
+                select:focus,
+                button:focus {
+                    outline: 2px solid var(--primary-color);
+                    outline-offset: 2px;
+                }
+                
+                /* Print styles */
+                @media print {
+                    .admin-btn,
+                    .hero-particles,
+                    header,
+                    .auth-modal,
+                    .admin-panel {
+                        display: none !important;
+                    }
+                    
+                    body {
+                        background: white !important;
+                    }
+                    
+                    .hero {
+                        background: white !important;
+                        color: black !important;
+                        min-height: auto !important;
+                        padding: 2rem 0 !important;
+                    }
+                    
+                    .hero-content h1,
+                    .hero-content p {
+                        color: black !important;
+                    }
+                }
+                
+                /* Accessibility improvements */
+                @media (prefers-reduced-motion: reduce) {
+                    * {
+                        animation-duration: 0.01ms !important;
+                        animation-iteration-count: 1 !important;
+                        transition-duration: 0.01ms !important;
+                        scroll-behavior: auto !important;
+                    }
+                }
+                
+                /* High contrast mode */
+                @media (prefers-contrast: high) {
+                    :root {
+                        --primary-color: #000080;
+                        --accent-color: #800000;
+                        --text-light: #333333;
+                    }
+                    
+                    .btn {
+                        border: 2px solid currentColor;
+                    }
+                }
+                
+                /* Dark mode support */
+                @media (prefers-color-scheme: dark) {
+                    :root {
+                        --bg-light: #1a202c;
+                        --dark-color: #f7fafc;
+                        --text-light: #a0aec0;
+                    }
+                    
+                    body {
+                        background: var(--bg-light);
+                        color: var(--dark-color);
+                    }
+                    
+                    header {
+                        background: rgba(26, 32, 44, 0.95);
+                    }
+                    
+                    .product-card,
+                    .panel,
+                    .about {
+                        background: #2d3748;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        };
+        
+        // Performance monitoring
+        const monitorPerformance = () => {
+            if ('performance' in window) {
+                window.addEventListener('load', () => {
+                    setTimeout(() => {
+                        const perfData = performance.getEntriesByType('navigation')[0];
+                        console.log('Page Performance:', {
+                            loadTime: Math.round(perfData.loadEventEnd - perfData.fetchStart),
+                            domReady: Math.round(perfData.domContentLoadedEventEnd - perfData.fetchStart),
+                            firstPaint: Math.round(performance.getEntriesByName('first-paint')[0]?.startTime || 0)
+                        });
+                    }, 1000);
+                });
+            }
+        };
+        
+        // Service Worker for offline support (optional)
+        const registerServiceWorker = () => {
+            if ('serviceWorker' in navigator && 'caches' in window) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {
+                    // Service worker registration failed, but app continues to work
+                });
+            }
+        };
+        
+        // Initialize everything when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add loading screen
+            const loader = document.createElement('div');
+            loader.className = 'page-loader';
+            loader.innerHTML = `
+                <div class="loader-content">
+                    <div class="loader-logo">My Skin Place</div>
+                    <div class="loader-spinner"></div>
+                </div>
+            `;
+            document.body.appendChild(loader);
+            
+            // Initialize styles and features
+            createLoadingAnimation();
+            addFormStyles();
+            
+            // Initialize app
+            setTimeout(() => {
+                App.init();
+                initIntersectionObserver();
+                monitorPerformance();
+                registerServiceWorker();
+                
+                // Hide loader
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    setTimeout(() => loader.remove(), 500);
+                }, 1000);
+            }, 500);
+        });
+        
+        // Enhanced error handling
+        window.addEventListener('error', (e) => {
+            console.error('Application Error:', e.error);
+            // In production, you might want to report this to an error tracking service
+        });
+        
+        // Keyboard navigation support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                // Close any open modals
+                App.closeAuth();
+                App.closeAdmin();
+                App.closeMenu();
+            }
+        });
+        
+        // Add favicon and meta tags dynamically
+        const addMetaTags = () => {
+            // Favicon
+            const favicon = document.createElement('link');
+            favicon.rel = 'icon';
+            favicon.href = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">✨</text></svg>';
+            document.head.appendChild(favicon);
+            
+            // Meta tags for SEO and social sharing
+            const metaTags = [
+                { name: 'description', content: 'P-Eryx Cosmetics - Produits de beauté naturels et de haute qualité au Cameroun. Découvrez notre gamme de soins pour révéler votre beauté naturelle.' },
+                { name: 'keywords', content: 'cosmétiques, beauté, soins naturels, Cameroun, Yaoundé, P-Eryx, My Skin Place' },
+                { name: 'author', content: 'P-Eryx Cosmetics' },
+                { property: 'og:title', content: 'My Skin Place - P-Eryx Cosmetics' },
+                { property: 'og:description', content: 'Découvrez des produits de beauté naturels et de haute qualité pour révéler votre beauté intérieure.' },
+                { property: 'og:type', content: 'website' },
+                { name: 'twitter:card', content: 'summary_large_image' },
+                { name: 'twitter:title', content: 'My Skin Place - P-Eryx Cosmetics' },
+                { name: 'twitter:description', content: 'Produits de beauté naturels et de haute qualité au Cameroun.' }
+            ];
+            
+            metaTags.forEach(tag => {
+                const meta = document.createElement('meta');
+                if (tag.name) meta.name = tag.name;
+                if (tag.property) meta.property = tag.property;
+                meta.content = tag.content;
+                document.head.appendChild(meta);
+            });
+        };
+        
+        // Call addMetaTags immediately
+        addMetaTags();
+        
+        // Progressive Web App features
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button
+            const installBtn = document.createElement('button');
+            installBtn.textContent = 'Installer l\'app';
+            installBtn.className = 'btn btn-primary';
+            installBtn.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                right: 20px;
+                z-index: 998;
+                font-size: 0.9rem;
+                padding: 0.8rem 1.5rem;
+            `;
+            
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const result = await deferredPrompt.userChoice;
+                    if (result.outcome === 'accepted') {
+                        installBtn.remove();
+                    }
+                    deferredPrompt = null;
+                }
+            });
+            
+            document.body.appendChild(installBtn);
+            
+            // Remove button after 10 seconds if not clicked
+            setTimeout(() => {
+                if (installBtn.parentNode) {
+                    installBtn.remove();
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
